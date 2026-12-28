@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج تجريبي - مكتبة النور</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333; }
+        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; text-align: center; padding: 25px 15px; }
+        header h1 { margin: 0; font-size: 24px; }
+        header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
+        .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
+        .product-card { background: white; border-radius: 10px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); display: flex; justify-content: space-between; align-items: center; }
+        .product-info h3 { margin: 0 0 5px; font-size: 17px; color: #1e3c72; }
+        .product-info p { margin: 0 0 8px; font-size: 13px; color: #666; }
+        .price { font-weight: bold; color: #27ae60; font-size: 16px; }
+        .btn-add { background-color: #2a5298; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .btn-add:active { transform: scale(0.96); }
+        .cart-box { background: white; border-radius: 10px; padding: 20px; margin-top: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-top: 4px solid #25D366; }
+        .cart-box h2 { margin-top: 0; font-size: 18px; }
+        #cart-items { list-style: none; padding: 0; margin: 10px 0; font-size: 14px; }
+        #cart-items li { padding: 5px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+        .total { font-weight: bold; font-size: 17px; margin: 15px 0; text-align: left; }
+        input[type="text"] { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-family: inherit; }
+        .btn-whatsapp { background-color: #25D366; color: white; border: none; width: 100%; padding: 12px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 مكتبة النور الحديثة</h1>
+    <p>نموذج تجريبي: اطلب أدواتك وكتبك أونلاين وتوصلك لحد البيت!</p>
+</header>
+
+<div class="container">
+    <div class="product-card">
+        <div class="product-info">
+            <h3>بوكس أدوات مدرسية متكامل</h3>
+            <p>10 كشاكيل سلك + أقلام جاف ورصاص + مقلمة</p>
+            <span class="price">150 جنيه</span>
+        </div>
+        <button class="btn-add" onclick="addToCart('بوكس أدوات مدرسية متكامل', 150)">+ أضف للسلة</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-info">
+            <h3>كتاب خارجي (تأسيس / ثانوية)</h3>
+            <p>متوفر جميع المواد الدراسية بأحدث طبعة</p>
+            <span class="price">120 جنيه</span>
+        </div>
+        <button class="btn-add" onclick="addToCart('كتاب خارجي', 120)">+ أضف للسلة</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-info">
+            <h3>طباعة وتصوير مذكرات (50 ورقة)</h3>
+            <p>طباعة ليزر عالية الجودة + تكعيب سلك</p>
+            <span class="price">45 جنيه</span>
+        </div>
+        <button class="btn-add" onclick="addToCart('طباعة وتصوير مذكرات', 45)">+ أضف للسلة</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-info">
+            <h3>طقم ألوان خشب وفلوماستر 24 لون</h3>
+            <p>خامة ممتازة للرسم والأعمال الفنية</p>
+            <span class="price">85 جنيه</span>
+        </div>
+        <button class="btn-add" onclick="addToCart('طقم ألوان 24 لون', 85)">+ أضف للسلة</button>
+    </div>
+
+    <div class="cart-box">
+        <h2>🛒 سلة طلباتك</h2>
+        <ul id="cart-items">
+            <li style="color: #888;">السلة فارغة حالياً.. اختر منتجاتك من الأعلى</li>
+        </ul>
+        <div class="total">الإجمالي: <span id="total-price">0</span> جنيه</div>
+        
+        <input type="text" id="customer-name" placeholder="اكتب اسمك هنا...">
+        <input type="text" id="customer-address" placeholder="العنوان بالتفصيل (أو استلام من المكتبة)...">
+        
+        <button class="btn-whatsapp" onclick="sendOrder()">
+            إرسال الطلب على واتساب 🚀
+        </button>
+    </div>
+</div>
+
+<script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+        cart.push({ name, price });
+        total += price;
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const list = document.getElementById('cart-items');
+        list.innerHTML = '';
+        cart.forEach(item => {
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${item.name}</span> <span>${item.price} ج</span>`;
+            list.appendChild(li);
+        });
+        document.getElementById('total-price').innerText = total;
+    }
+
+    function sendOrder() {
+        if (cart.length === 0) {
+            alert('من فضلك اختر منتج واحد على الأقل!');
+            return;
+        }
+        const name = document.getElementById('customer-name').value || 'عميل جديد';
+        const address = document.getElementById('customer-address').value || 'غير محدد';
+        
+        let message = `*طلب جديد من المكتبة* 📚\n\n`;
+        message += `*الاسم:* ${name}\n`;
+        message += `*العنوان:* ${address}\n\n`;
+        message += `*الطلبات:*\n`;
+        cart.forEach(item => {
+            message += `- ${item.name} (${item.price} ج)\n`;
+        });
+        message += `\n*الإجمالي:* ${total} جنيه`;
+
+        const phone = "201555331419";
+        const domain = "wa.me";
+        const url = `https://${domain}/${phone}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
